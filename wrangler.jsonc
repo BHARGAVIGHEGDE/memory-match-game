@@ -1,0 +1,9 @@
+{
+  // Must match the name of the existing Worker in the Cloudflare dashboard
+  "name": "memory-game",
+  "compatibility_date": "2026-12-01",
+  // The website files are in the project root. .assetsignore lists what not to publish.
+  "assets": {
+    "directory": "."
+  }
+}

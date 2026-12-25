@@ -1,0 +1,14 @@
+# Files in the project root that must not be published on the website
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+.env*
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+CNAME
+*.md
