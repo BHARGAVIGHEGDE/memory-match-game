@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Impossible Maze, a free game with a new random maze every time. Beat the clock, find keys and escape in the dark on desktop or mobile.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Impossible Maze - Random Maze Game | PagePetal Arcade</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🌀 Impossible Maze</h1>
+      <p>A new maze every time, and never enough time.</p>
+    </div>
+
+    <section class="game-panel" aria-label="Impossible Maze game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="stage-box">
+        <div id="stage" class="fit"><canvas id="maze" width="600" height="600" role="img" aria-label="A maze with the start at the top left and the flower at the bottom right"></canvas></div>
+        <div class="game-over-panel" id="panel"></div>
+      </div>
+      <div class="dpad" role="group" aria-label="Move">
+        <button type="button" data-direction="up" aria-label="Up">▲</button>
+        <button type="button" data-direction="left" aria-label="Left">◀</button>
+        <button type="button" data-direction="down" aria-label="Down">▼</button>
+        <button type="button" data-direction="right" aria-label="Right">▶</button>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Impossible Maze</h2>
+      <p>You start at the top left. Reach the flower at the bottom right before the timer hits zero.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Keyboard:</strong> hold the arrow keys or W, A, S and D. Press P or Esc to pause.</li>
+        <li><strong>Touch:</strong> use the four buttons, or swipe on the maze to run along a corridor to the next junction.</li>
+      </ul>
+      <h2>What gets harder</h2>
+      <ul>
+        <li>Mazes grow from 7 by 7 squares up to 19 by 19, and the time allowed gets tighter.</li>
+        <li>Every third maze has a locked exit. Fetch the key from a far corner first.</li>
+        <li>From maze 4, every second maze is dark. You only see what is close to you.</li>
+      </ul>
+      <h2>Lives and scoring</h2>
+      <p>You have three lives and lose one each time the clock runs out. A finished maze is worth 50 points times its number, plus 5 points for every second left. Your best score is saved in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="maze.js"></script>
+</body>
+</html>

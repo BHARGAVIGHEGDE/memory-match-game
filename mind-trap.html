@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Mind Trap, a free brain teaser game with 15 tricky levels, unexpected answers and hints. Can you think outside the box?">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Mind Trap - Tricky Brain Puzzles | PagePetal Arcade</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🧠 Mind Trap</h1>
+      <p>The obvious answer is usually the wrong one.</p>
+    </div>
+
+    <section class="game-panel" aria-label="Mind Trap game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="hint" type="button">💡 Hint</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="levels" type="button">☰ Levels</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="stage-box">
+        <div id="stage"></div>
+        <div class="game-over-panel" id="panel"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Mind Trap</h2>
+      <p>Each level asks for one thing. Some want an answer, and others want you to drag, hold or wait. Read every word, because the wording is often the trick.</p>
+      <h2>Scoring and hints</h2>
+      <ul>
+        <li>Every level starts at <strong>100 points</strong>.</li>
+        <li>A wrong answer costs 20 points and a new hint costs 25. You always keep at least 20.</li>
+        <li>Each level has two hints. The second one nearly gives the answer away.</li>
+        <li>Finish a level to unlock the next. Your best score for each level is saved in this browser.</li>
+      </ul>
+      <h2>Playing with a keyboard</h2>
+      <p>Press Tab to move between items and Enter to choose one. When something can be dragged, the arrow keys move it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="mind-trap.js"></script>
+</body>
+</html>

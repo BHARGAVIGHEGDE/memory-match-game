@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play One Wrong Move, a free physics puzzle game. Pull the pins in the right order to guide the gold to the chest. Each level has one solution.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>One Wrong Move - Physics Puzzle Game | PagePetal Arcade</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>📌 One Wrong Move</h1>
+      <p>Think first. Pull second.</p>
+    </div>
+
+    <section class="game-panel" aria-label="One Wrong Move game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="hint" type="button">💡 Hint</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="levels" type="button">☰ Levels</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="stage-box">
+        <div id="stage"></div>
+        <div class="game-over-panel" id="panel"></div>
+      </div>
+      <p class="legend"><span>🟡 Gold</span><span>💣 Bomb</span><span>🪨 Rock</span><span>💧 Water</span></p>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play One Wrong Move</h2>
+      <p>Every pin holds up a ball. Tap a pin to pull it and let the ball drop. Get the gold ball into the chest at the bottom. There is only one order that works on each level.</p>
+      <h2>What everything does</h2>
+      <ul>
+        <li><strong>Water</strong> puts out fire. Gold melts in fire, so clear the way first.</li>
+        <li><strong>Rocks</strong> are heavy enough to press a button, which closes a gap in the route.</li>
+        <li><strong>Bombs</strong> blow up crates. They also blow up gold if the two touch.</li>
+        <li><strong>The flap</strong> sends balls left and right in turn. One side leads to the chest and the other to the yard.</li>
+        <li>Only gold may land in the chest.</li>
+      </ul>
+      <h2>Scoring and hints</h2>
+      <p>Every level starts at 100 points. A failed attempt costs 20 points and a new hint costs 25, but you always keep at least 20. Your best score for each level is saved in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="one-wrong-move-physics.js"></script>
+  <script src="one-wrong-move.js"></script>
+</body>
+</html>

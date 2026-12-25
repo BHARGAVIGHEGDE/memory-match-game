@@ -1,0 +1,159 @@
+/* Shared layout for the puzzle games. Colours and buttons come from arcade.css. */
+.game-title { padding: 4px 15px 0; text-align: center; }
+.game-title h1 { margin: 0; color: var(--pink); font-size: 36px; }
+.game-title p { margin: 4px 0 0; color: var(--muted); }
+
+.game-panel {
+  width: min(850px, 100% - 24px);
+  margin: 14px auto 28px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stats { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 6px 18px; font-weight: bold; }
+.stats span { color: var(--heading); font-variant-numeric: tabular-nums; }
+
+.game-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; }
+
+.tool {
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tool:hover { background: var(--line); }
+.tool[aria-pressed="false"] { opacity: .7; }
+
+/* The panel lies over the stage, and the box grows to fit the taller of the two */
+.stage-box { display: grid; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 2px var(--line); }
+.stage-box > * { grid-area: 1 / 1; min-width: 0; }
+#stage { min-height: 380px; }
+#stage.scene, #stage.fit { min-height: 0; }
+
+.game-over-panel {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 18px;
+  background: linear-gradient(#fff0f6e0, #fff0f6f7 30%, #f0eafff7);
+}
+
+.game-over-panel h2 { margin: 0; color: var(--pink); font-size: 32px; }
+.game-over-panel p { margin: 0; max-width: 520px; }
+.game-over-panel .big { color: var(--heading); font-size: 46px; font-weight: bold; line-height: 1.1; }
+.panel-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.level-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 420px; }
+
+.level-grid button {
+  width: 64px;
+  height: 60px;
+  padding: 4px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--heading);
+  font: inherit;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.level-grid button.done { background: #dcf6e9; box-shadow: inset 0 0 0 2px #9ad6b7; color: #1f6344; }
+.level-grid button:disabled { background: var(--surface-2); color: var(--muted); cursor: not-allowed; opacity: .7; }
+.level-grid button:not(:disabled):hover { box-shadow: inset 0 0 0 3px var(--pink); }
+.level-grid small { display: block; font-size: 12px; }
+
+.message { min-height: 28px; margin: 14px 0 0; color: var(--heading); font-weight: bold; }
+
+@media (max-width: 500px) {
+  .game-panel { padding: 14px 10px; }
+  .game-title h1 { font-size: 30px; }
+  .stats { font-size: 15px; }
+  .tool { padding: 8px 11px; font-size: 14px; }
+}
+
+/* ---------- Mind Trap ---------- */
+.trap { position: relative; display: flex; flex-direction: column; padding: 22px 16px; min-height: 420px; touch-action: manipulation; }
+.trap .question { position: relative; z-index: 3; margin: 0 auto 14px; max-width: 560px; color: var(--heading); font-size: 23px; font-weight: bold; line-height: 1.35; }
+.trap .area { position: relative; flex: 1; min-height: 290px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 14px; border-radius: 16px; }
+.trap .picture { flex-basis: 100%; font-size: 40px; line-height: 1.3; }
+
+.answer { min-width: 92px; min-height: 64px; padding: 10px 20px; border: 0; border-radius: 16px; background: var(--surface-2); box-shadow: 0 4px 0 #dcc3e6; color: var(--text); font: inherit; font-size: 24px; font-weight: bold; cursor: pointer; transition: transform .15s; }
+.answer:hover { background: #f0dcf6; }
+.answer:active { transform: translateY(3px); }
+.answer.used { background: #dcf6e9; box-shadow: none; }
+
+.drag { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.drag:active { cursor: grabbing; }
+.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-7px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+.sky { width: 100%; height: 300px; overflow: hidden; background: linear-gradient(#a9dcff, #e4f6ff); transition: background 1s; }
+.sky.night { background: linear-gradient(#2b2560, #6b56a8); }
+.sky > * { position: absolute; font-size: 64px; line-height: 1; }
+.sky .hill { inset: auto -10% -70px; height: 150px; border-radius: 50%; background: #8fd6a6; }
+.sky.night .hill { background: #3d6f6a; }
+.owl { border: 0; background: none; padding: 0; cursor: pointer; }
+/* Asleep on its side until night falls */
+.owl { rotate: 80deg; transition: rotate .5s; }
+.night .owl { rotate: 0deg; }
+.word-key { display: inline-block; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; }
+.door { font-size: 150px; line-height: 1; }
+.equation { flex-basis: 100%; display: flex; justify-content: center; align-items: center; gap: 4px; font-size: clamp(34px, 9vw, 58px); font-weight: bold; }
+.equation button { min-width: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.equation button:hover { background: var(--surface-2); }
+.meter { flex-basis: 100%; max-width: 320px; height: 24px; margin: 0 20%; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.meter div { width: 0; height: 100%; background: #7fd0a2; }
+.caps { flex-basis: 100%; font-size: 20px; font-weight: bold; line-height: 1.6; }
+.fridge { position: relative; width: 150px; height: 220px; border: 0; border-radius: 16px; background: #dff1fb; box-shadow: inset 0 0 0 5px #9fc7dd; font-size: 17px; font-weight: bold; color: #3d6a80; cursor: pointer; }
+.fridge.open { background: #fffbe0; box-shadow: inset 0 0 0 5px #9fc7dd, 22px 0 0 -4px #b9dcec; }
+
+/* ---------- Impossible Maze ---------- */
+#maze { display: block; width: min(100%, 560px, 100vh - 150px); min-width: 260px; aspect-ratio: 1; margin: auto; touch-action: none; }
+.dpad { display: none; grid-template-columns: repeat(3, 72px); justify-content: center; gap: 6px; margin-top: 12px; }
+.dpad button { height: 56px; border: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 2px var(--line); color: var(--button); font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dpad button:active { background: #f9dce9; }
+.dpad button:first-child { grid-column: 2; }
+.dpad button:nth-child(2) { grid-column: 1; }
+@media (pointer: coarse) {
+  .dpad { display: grid; }
+  #maze { width: min(100%, 100vh - 340px); }
+}
+
+/* ---------- Hidden Secrets ---------- */
+.scene { overflow: auto; }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene.zoomed svg { width: 200%; max-width: none; }
+.scene .thing { cursor: pointer; }
+.scene .thing:focus { outline: none; }
+.scene .found { pointer-events: none; animation: found .7s forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes found { 40% { transform: scale(2.2); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+.scene .pointer { fill: none; stroke: #ff3f8e; stroke-width: 6; pointer-events: none; animation: pointer .7s 4; }
+@keyframes pointer { from { r: 80px; opacity: .2; } to { r: 34px; opacity: 1; } }
+.wanted { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.wanted li { display: flex; align-items: center; gap: 5px; padding: 3px 11px 3px 6px; border-radius: 12px; background: var(--surface-2); font-size: 15px; font-weight: bold; }
+.wanted svg { width: 28px; height: 28px; }
+.wanted .got { background: #dcf6e9; color: #1f6344; text-decoration: line-through; }
+
+/* ---------- One Wrong Move ---------- */
+.pins { position: relative; width: min(100%, 440px, (100vh - 60px) * .714); min-width: 270px; margin: auto; }
+.pins canvas { display: block; width: 100%; aspect-ratio: 400 / 560; }
+.pins button { position: absolute; width: 9%; height: 6%; min-width: 30px; min-height: 30px; padding: 0; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 10px; background: var(--button); color: #fff; font: inherit; font-size: 16px; font-weight: bold; line-height: 1; cursor: pointer; box-shadow: 0 3px 8px #51435f55; }
+.pins button:hover { background: var(--button-hover); }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 10px 0 0; font-size: 15px; }
