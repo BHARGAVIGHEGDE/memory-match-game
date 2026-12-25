@@ -12,7 +12,7 @@ const START_SPEED = 270;
 const TOP_SPEED = 780;
 const LEVEL_SECONDS = 12;
 const BEST_KEY = "turbo-rush-best";
-const RIVAL_COLOURS = ["#3dbcff", "#9b6bff", "#ffc53d", "#3ee6a0", "#ff8a3d", "#e8ebff"];
+const RIVAL_COLOURS = ["#3dbcff", "#5f49d8", "#ffc53d", "#3ee6a0", "#ff8a3d", "#e8ebff"];
 
 const el = (id) => document.getElementById(id);
 const canvas = el("road");
@@ -307,18 +307,18 @@ function box(x, y, width, height, radius, colour) {
 function drawRoad() {
   const grass = 80;
   const offset = scroll % (grass * 2);
-  ctx.fillStyle = "#17495c";
+  ctx.fillStyle = "#c4eed9";
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  ctx.fillStyle = "#1b566a";
+  ctx.fillStyle = "#b6e6cd";
   for (let y = offset - grass * 2; y < HEIGHT; y += grass * 2) {
     ctx.fillRect(0, y, WIDTH, grass);
   }
 
-  ctx.fillStyle = "#2a2750";
+  ctx.fillStyle = "#7a6a96";
   ctx.fillRect(ROAD_LEFT, 0, ROAD_WIDTH, HEIGHT);
 
   for (let y = (scroll % 60) - 60; y < HEIGHT; y += 30) {
-    ctx.fillStyle = Math.round((y - (scroll % 60)) / 30) % 2 === 0 ? "#ff5fa2" : "#ffffff";
+    ctx.fillStyle = Math.round((y - (scroll % 60)) / 30) % 2 === 0 ? "#ee86b4" : "#ffffff";
     ctx.fillRect(ROAD_LEFT - 8, y, 8, 30);
     ctx.fillRect(ROAD_LEFT + ROAD_WIDTH, y, 8, 30);
   }
@@ -342,8 +342,8 @@ function drawScenery() {
     const x = left ? 19 : WIDTH - 19;
     if (lamp) {
       const reach = left ? 1 : -1;
-      circle(x + reach * 22, y, 34, "#ffe9a02e");
-      ctx.strokeStyle = "#cfd3f5";
+      circle(x + reach * 22, y, 34, "#ffe9a066");
+      ctx.strokeStyle = "#9b8bb5";
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(x - reach * 6, y);
@@ -498,13 +498,13 @@ function draw() {
 
   if (levelFlash > 0) {
     ctx.globalAlpha = Math.min(1, levelFlash * 2);
-    ctx.font = "italic 900 40px 'Segoe UI', system-ui, Roboto, sans-serif";
+    ctx.font = "bold 40px 'Trebuchet MS', Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.lineWidth = 8;
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "#0d0a26";
+    ctx.strokeStyle = "#9c3f70";
     ctx.strokeText(`Level ${level}`, WIDTH / 2, 190);
-    ctx.fillStyle = "#ffd166";
+    ctx.fillStyle = "#ffffff";
     ctx.fillText(`Level ${level}`, WIDTH / 2, 190);
     ctx.globalAlpha = 1;
   }

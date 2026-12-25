@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b6d6f"/><stop offset="1" stop-color="#14304f"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3f5e4"/><stop offset="1" stop-color="#a9dfc6"/></linearGradient>
     <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff3b8" stop-opacity=".6"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>
     <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3b8"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/></linearGradient>
     <g id="car">
@@ -18,11 +18,11 @@
   </defs>
   <rect width="640" height="480" fill="url(#bg)"/>
   <g transform="translate(320 240) rotate(16)">
-    <rect x="-206" y="-420" width="412" height="840" fill="#2a2750"/>
-    <g stroke-width="14" stroke-dasharray="44 44"><path d="M-206-420V420M206-420V420" stroke="#fff"/><path d="M-206-376V420M206-376V420" stroke="#ff5fa2"/></g>
+    <rect x="-206" y="-420" width="412" height="840" fill="#7a6a96"/>
+    <g stroke-width="14" stroke-dasharray="44 44"><path d="M-206-420V420M206-420V420" stroke="#fff"/><path d="M-206-376V420M206-376V420" stroke="#ee86b4"/></g>
     <path d="M-68-410V420M68-410V420" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-dasharray="54 42"/>
     <g stroke="#8fe6ff" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M-180-60V40M-108 120V230M108-230V-150M176 60V190M-30-250V-170"/></g>
-    <use xlink:href="#car" x="-137" y="-120" color="#3dbcff"/><use xlink:href="#car" x="137" y="-60" color="#9b6bff"/>
+    <use xlink:href="#car" x="-137" y="-120" color="#3dbcff"/><use xlink:href="#car" x="137" y="-60" color="#5f49d8"/>
     <g transform="translate(0 86) scale(1.250)">
       <path d="M-32-64L-58-200H-2L-16-64zM32-64L58-200H2L16-64z" fill="url(#beam)"/>
       <path d="M-26 70h16l-8 62zM10 70h16l-8 62z" fill="url(#fire)"/>
