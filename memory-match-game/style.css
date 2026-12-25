@@ -1,0 +1,153 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff0f6, #f0eaff, #e7fff6);
+  color: #51435f;
+  text-align: center;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 15px 12px;
+}
+
+header h1 {
+  color: #d66a9c;
+  font-size: 38px;
+  margin: 0 0 8px;
+}
+
+header p {
+  color: #88718f;
+}
+
+.game-panel {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 25px;
+  background: rgba(255,255,255,.85);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px #bda9cf40;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  font-weight: bold;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.game-options {
+  margin: 15px;
+}
+
+select, button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 14px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+select {
+  background: #f6eafa;
+  color: #51435f;
+}
+
+button {
+  background: #df8bb5;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ca6998;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(90px, 115px));
+  justify-content: center;
+  gap: 13px;
+  margin: 25px auto;
+}
+
+.card {
+  aspect-ratio: 1;
+  border: 2px solid #f2d4e5;
+  border-radius: 18px;
+  background: #f9dce9;
+  color: #bc6e9b;
+  font-size: 35px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform .25s, background .25s;
+  user-select: none;
+}
+
+.card:hover:not(.matched) {
+  transform: translateY(-3px);
+}
+
+.card.flipped {
+  background: #fff;
+  border-color: #dca5cb;
+}
+
+.card.matched {
+  background: #dcf6e9;
+  border-color: #9ad6b7;
+  cursor: default;
+}
+
+.message {
+  min-height: 28px;
+  color: #bd6597;
+  font-weight: bold;
+  margin: 15px;
+}
+
+.about {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 20px;
+  color: #88718f;
+  font-size: 13px;
+}
+
+footer a {
+  color: #bd6597;
+  text-decoration: none;
+}
+
+@media (min-width: 700px) {
+  .game-board {
+    grid-template-columns: repeat(6, 105px);
+  }
+}
+
+@media (max-width: 500px) {
+  .game-board {
+    grid-template-columns: repeat(4, minmax(55px, 75px));
+    gap: 8px;
+  }
+
+  .card {
+    font-size: 27px;
+  }
+}

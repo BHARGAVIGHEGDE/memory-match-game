@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play a cute and colourful free memory matching game. Match adorable cards, beat the clock and improve your memory!">
+  <title>Memory Bloom - Cute Memory Match Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌸 Memory Bloom</h1>
+    <p>Find the matching pairs and bloom your memory!</p>
+  </header>
+
+  <main>
+    <section class="game-panel">
+      <div class="stats">
+        <div>⏱️ Time: <span id="timer">00:00</span></div>
+        <div>🎯 Moves: <span id="moves">0</span></div>
+        <div>⭐ Matches: <span id="matches">0</span>/<span id="total-pairs">8</span>
+      </div>
+
+      <div class="game-options">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="8">Easy - 8 pairs</option>
+          <option value="12">Medium - 12 pairs</option>
+          <option value="18">Hard - 18 pairs</option>
+        </select>
+        <button id="restart">↻ Restart</button>
+      </div>
+
+      <div id="game-board" class="game-board"></div>
+
+      <div id="message" class="message">
+        Ready to play? Find all the matching pairs! 💕
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>How to play 💗</h2>
+      <p>Click any two cards to reveal their pictures.
+      Find matching pairs to clear the board.
+      Match every pair to win!</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Memory Bloom | Made with 💕</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
