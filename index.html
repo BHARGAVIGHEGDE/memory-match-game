@@ -1,71 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Play a cute and colourful free memory matching game. Match adorable cards, beat the clock and improve your memory!">
-  <title>Memory Bloom - Cute Memory Match Game</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Play free online games in your browser at PagePetal Arcade. Match cards in Memory Bloom or dodge traffic in Turbo Rush, on desktop or mobile.">
+  <meta name="theme-color" content="#0d0a26">
+  <title>PagePetal Arcade - Free Online Games</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="arcade.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
      crossorigin="anonymous"></script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main">
-    <a href="index.html" aria-current="page">Play</a>
-    <a href="how-to-play.html">How to Play</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms &amp; Conditions</a>
-  </nav>
-
-  <header>
-    <h1>🌸 Memory Bloom</h1>
-    <p>Find the matching pairs and bloom your memory!</p>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="game-panel">
-      <div class="stats">
-        <div>⏱️ Time: <span id="timer">00:00</span></div>
-        <div>🎯 Moves: <span id="moves">0</span></div>
-        <div>⭐ Matches: <span id="matches">0</span>/<span id="total-pairs">8</span></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Your Next <em>Adventure</em> Starts Here</h1>
+        <p>Race through traffic, train your memory and chase a new best score. Pick a game and you're playing in seconds, free on your phone or computer.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#games">Explore Games</a>
+          <a class="btn btn-ghost" href="car-race.html">Play Turbo Rush</a>
+        </div>
       </div>
-
-      <div class="game-options">
-        <label for="difficulty">Difficulty:</label>
-        <select id="difficulty">
-          <option value="8">Easy - 8 pairs</option>
-          <option value="12">Medium - 12 pairs</option>
-          <option value="18">Hard - 18 pairs</option>
-        </select>
-        <button id="restart">↻ Restart</button>
-        <button id="music-toggle" class="sound-toggle" aria-pressed="true">🎵 Music: On</button>
-        <button id="effects-toggle" class="sound-toggle" aria-pressed="true">🔔 Sounds: On</button>
-        <button id="exit-game" class="sound-toggle">✕ Exit</button>
-      </div>
-
-      <div id="game-board" class="game-board"></div>
-
-      <div id="message" class="message">
-        Ready to play? Find all the matching pairs! 💕
+      <div class="hero-art">
+        <a href="memory-bloom.html"><img src="assets/memory-bloom.svg" alt="Play Memory Bloom" width="640" height="480"></a>
+        <a href="car-race.html"><img src="assets/turbo-rush.svg" alt="Play Turbo Rush" width="640" height="480"></a>
       </div>
     </section>
 
-    <section class="about">
-      <h2>How to play 💗</h2>
-      <p>Click any two cards to reveal their pictures.
-      Find matching pairs to clear the board.
-      Match every pair to win!</p>
-          </section>
+    <section class="games" id="games">
+      <h2>All Games</h2>
+      <p>Two to play now, and two more on the way.</p>
+      <!-- To add a game: copy one <li>, then change its image, text and link.
+           For a game that isn't ready, add the class "is-soon" and use the disabled button. -->
+      <ul class="game-grid">
+        <li class="game-card">
+          <div class="game-thumb"><img src="assets/memory-bloom.svg" alt="Pink flower cards with two matching bears turned over" width="640" height="480"></div>
+          <span class="badge">Available</span>
+          <div class="game-body">
+            <h3>Memory Bloom</h3>
+            <p class="game-type">Memory puzzle</p>
+            <p>Flip the flower cards, remember what you saw and find every matching pair.</p>
+            <a class="btn" href="memory-bloom.html" aria-label="Play Now: Memory Bloom">Play Now</a>
+          </div>
+        </li>
+
+        <li class="game-card">
+          <div class="game-thumb"><img src="assets/turbo-rush.svg" alt="A red racing car speeding between two rivals on a three-lane road" width="640" height="480"></div>
+          <span class="badge">Available</span>
+          <div class="game-body">
+            <h3>Turbo Rush</h3>
+            <p class="game-type">Car racing</p>
+            <p>Weave through three lanes of traffic that keeps getting faster. How far can you go?</p>
+            <a class="btn" href="car-race.html" aria-label="Play Now: Turbo Rush">Play Now</a>
+          </div>
+        </li>
+
+        <li class="game-card is-soon">
+          <div class="game-thumb"><img src="assets/battle-arena.svg" alt="Two martial artists clashing in a floodlit arena" width="640" height="480"></div>
+          <span class="badge">Coming Soon</span>
+          <div class="game-body">
+            <h3>Battle Arena</h3>
+            <p class="game-type">Fighting</p>
+            <p>Step into the ring and take on rivals in fast one-on-one fights.</p>
+            <button class="btn" type="button" disabled>Coming Soon</button>
+          </div>
+        </li>
+
+        <li class="game-card is-soon">
+          <div class="game-thumb"><img src="assets/sky-jump.svg" alt="A cartoon hero in a red cape leaping between floating islands" width="640" height="480"></div>
+          <span class="badge">Coming Soon</span>
+          <div class="game-body">
+            <h3>Sky Jump</h3>
+            <p class="game-type">Jumping adventure</p>
+            <p>Bounce between floating islands and collect stars high above the clouds.</p>
+            <button class="btn" type="button" disabled>Coming Soon</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="intro">
+      <h2>Small games, made with care</h2>
+      <div>
+        <p>There is nothing to install and no account to create. Every game here runs in your browser and works with a keyboard, a mouse or your thumbs.</p>
+        <p>PagePetal Arcade is made by Bhargavi. Read <a href="about.html">about the site</a>, or <a href="contact.html">suggest the next game</a>.</p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>© 2026 Memory Bloom | Made with 💕</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="how-to-play.html">Memory Bloom guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
   </footer>
-
-  <script src="sound.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b6d6f"/><stop offset="1" stop-color="#14304f"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff3b8" stop-opacity=".6"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3b8"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/></linearGradient>
+    <g id="car">
+      <rect x="-40" y="-68" width="84" height="146" rx="24" fill="#000" opacity=".35"/>
+      <g fill="#0b0a18"><rect x="-43" y="-50" width="14" height="32" rx="5"/><rect x="29" y="-50" width="14" height="32" rx="5"/><rect x="-43" y="26" width="14" height="32" rx="5"/><rect x="29" y="26" width="14" height="32" rx="5"/></g>
+      <path d="M-37-46Q-36-74 0-76 36-74 37-46L39 52Q38 72 24 73H-24Q-38 72-39 52z" fill="currentColor"/>
+      <path d="M-37-46Q-36-74 0-76V73H-24Q-38 72-39 52z" fill="#fff" opacity=".14"/>
+      <path d="M-28-24Q0-38 28-24L23 0H-23z" fill="#14122e"/><path d="M-22 40H22L27 56Q0 62-27 56z" fill="#14122e"/>
+      <path d="M-20-22Q-6-28 4-28L-8-1H-19z" fill="#8fe6ff" opacity=".45"/>
+      <rect x="-22" y="3" width="44" height="34" rx="8" fill="#000" opacity=".14"/>
+      <g fill="#ff3b4e"><rect x="-32" y="65" width="16" height="6" rx="3"/><rect x="16" y="65" width="16" height="6" rx="3"/></g>
+      <g fill="#fff6cf"><ellipse cx="-24" cy="-64" rx="7" ry="4"/><ellipse cx="24" cy="-64" rx="7" ry="4"/></g>
+    </g>
+    <g id="tree"><circle cx="5" cy="8" r="42" fill="#000" opacity=".25"/><circle r="40" fill="#1f9d7a"/><circle cx="-8" cy="-9" r="26" fill="#33c793"/><circle cx="-13" cy="-15" r="11" fill="#7bf0bd"/></g>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <g transform="translate(320 240) rotate(16)">
+    <rect x="-206" y="-420" width="412" height="840" fill="#2a2750"/>
+    <g stroke-width="14" stroke-dasharray="44 44"><path d="M-206-420V420M206-420V420" stroke="#fff"/><path d="M-206-376V420M206-376V420" stroke="#ff5fa2"/></g>
+    <path d="M-68-410V420M68-410V420" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-dasharray="54 42"/>
+    <g stroke="#8fe6ff" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M-180-60V40M-108 120V230M108-230V-150M176 60V190M-30-250V-170"/></g>
+    <use xlink:href="#car" x="-137" y="-120" color="#3dbcff"/><use xlink:href="#car" x="137" y="-60" color="#9b6bff"/>
+    <g transform="translate(0 86) scale(1.250)">
+      <path d="M-32-64L-58-200H-2L-16-64zM32-64L58-200H2L16-64z" fill="url(#beam)"/>
+      <path d="M-26 70h16l-8 62zM10 70h16l-8 62z" fill="url(#fire)"/>
+      <use xlink:href="#car" color="#ff3f6e"/>
+      <path d="M-9-75H-3V72H-9zM3-75H9V72H3z" fill="#fff" opacity=".9"/><path d="M-28-24Q0-38 28-24L23 0H-23z" fill="#14122e"/><path d="M-22 40H22L27 56Q0 62-27 56z" fill="#14122e"/><path d="M-20-22Q-6-28 4-28L-8-1H-19z" fill="#8fe6ff" opacity=".45"/>
+      <rect x="-40" y="62" width="80" height="9" rx="4" fill="#b81e4c"/>
+    </g>
+    <use xlink:href="#tree" x="-275" y="-150"/><use xlink:href="#tree" x="-285" y="60"/><use xlink:href="#tree" x="280" y="-40"/><use xlink:href="#tree" x="272" y="170"/>
+  </g>
+</svg>

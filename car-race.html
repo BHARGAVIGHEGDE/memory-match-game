@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Turbo Rush, a free three-lane car racing game for desktop and mobile browsers. Dodge traffic, pass rivals and beat your best score.">
+  <meta name="theme-color" content="#0d0a26">
+  <title>Turbo Rush - Free Car Racing Game | PagePetal Arcade</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="car-race.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="race" id="race" aria-label="Turbo Rush game">
+      <div class="stage">
+        <canvas id="road" role="img" aria-label="A three-lane road with your red car near the bottom"></canvas>
+
+        <dl class="hud">
+          <div><dt>Score</dt><dd id="score">0</dd></div>
+          <div><dt>Best</dt><dd id="best">0</dd></div>
+          <div><dt>Speed</dt><dd><span id="speed">0</span> <small>km/h</small></dd></div>
+        </dl>
+
+        <div class="panel" id="start-panel">
+          <h1>Turbo Rush</h1>
+          <p>Dodge the traffic. Every car you pass earns 10 points.</p>
+          <p>Steer with ← → or A and D, or tap the side you want to move to.</p>
+          <button class="btn" id="start" type="button">Start Race</button>
+          <a href="index.html">Back to all games</a>
+        </div>
+
+        <div class="panel" id="pause-panel" hidden>
+          <h2>Paused</h2>
+          <button class="btn" id="resume" type="button">Resume</button>
+          <a href="index.html">Back to all games</a>
+        </div>
+
+        <div class="panel" id="over-panel" role="status" hidden>
+          <h2>Game Over</h2>
+          <p class="final-score" id="final-score">0</p>
+          <p><strong id="over-detail"></strong></p>
+          <p id="over-stats"></p>
+          <button class="btn" id="restart" type="button">Race Again</button>
+          <a href="index.html">Back to all games</a>
+        </div>
+
+        <div class="tools">
+          <button id="sound" type="button" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="waves" d="M15 8.500a5 5 0 0 1 0 7M17.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="cross" d="M16 9.500l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="pause" type="button" aria-label="Pause" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="steering">
+        <button class="steer" id="steer-left" type="button" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="steer" id="steer-right" type="button" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>How to play Turbo Rush</h2>
+      <p>You drive the red car on a three-lane road. Change lanes to avoid the traffic ahead. One collision ends the race.</p>
+      <ul>
+        <li><strong>Keyboard:</strong> press the left and right arrow keys, or A and D. Each press moves you one lane.</li>
+        <li><strong>Touch:</strong> use the two steering buttons, or tap the left or right half of the road.</li>
+        <li><strong>Pause:</strong> press P or Esc, or use the pause button. The race also pauses if you switch to another tab.</li>
+      </ul>
+
+      <h2>Scoring</h2>
+      <p>Your score climbs with the distance you cover, and each car or truck you pass adds 10 points. Your best score is saved in this browser.</p>
+
+      <h2>Tips for a longer race</h2>
+      <ul>
+        <li>The level goes up every 12 seconds. Traffic gets faster and closer together, and two lanes are blocked more often.</li>
+        <li>There is always at least one open lane. Look for the gap at the top of the road, not at the car in front of you.</li>
+        <li>The middle lane is the safest place to wait, because either side is one move away.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="how-to-play.html">Memory Bloom guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="car-race.js"></script>
+</body>
+</html>
