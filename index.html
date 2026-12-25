@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Play</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+
   <header>
     <h1>🌸 Memory Bloom</h1>
     <p>Find the matching pairs and bloom your memory!</p>
@@ -19,7 +27,7 @@
       <div class="stats">
         <div>⏱️ Time: <span id="timer">00:00</span></div>
         <div>🎯 Moves: <span id="moves">0</span></div>
-        <div>⭐ Matches: <span id="matches">0</span>/<span id="total-pairs">8</span>
+        <div>⭐ Matches: <span id="matches">0</span>/<span id="total-pairs">8</span></div>
       </div>
 
       <div class="game-options">
@@ -30,6 +38,9 @@
           <option value="18">Hard - 18 pairs</option>
         </select>
         <button id="restart">↻ Restart</button>
+        <button id="music-toggle" class="sound-toggle" aria-pressed="true">🎵 Music: On</button>
+        <button id="effects-toggle" class="sound-toggle" aria-pressed="true">🔔 Sounds: On</button>
+        <button id="exit-game" class="sound-toggle">✕ Exit</button>
       </div>
 
       <div id="game-board" class="game-board"></div>
@@ -44,13 +55,14 @@
       <p>Click any two cards to reveal their pictures.
       Find matching pairs to clear the board.
       Match every pair to win!</p>
-    </section>
+          </section>
   </main>
 
   <footer>
     <p>© 2026 Memory Bloom | Made with 💕</p>
   </footer>
 
+  <script src="sound.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

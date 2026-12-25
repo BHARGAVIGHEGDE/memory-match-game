@@ -34,6 +34,9 @@ function formatTime(value) {
 function startTimer() {
   if (started) return;
   started = true;
+  GameSound.startMusic();
+  document.body.classList.add("playing");
+  window.scrollTo(0, 0);
 
   timer = setInterval(() => {
     seconds++;
@@ -43,6 +46,7 @@ function startTimer() {
 
 function createGame() {
   clearInterval(timer);
+  GameSound.stopMusic();
 
   firstCard = null;
   secondCard = null;
@@ -59,6 +63,7 @@ function createGame() {
   message.textContent = "Find all the matching pairs! 💕";
 
   const pairCount = Number(difficulty.value);
+  document.getElementById("total-pairs").textContent = pairCount;
   const selected = symbols.slice(0, pairCount);
   const cards = shuffle([...selected, ...selected]);
 
@@ -111,8 +116,12 @@ function flipCard(card) {
 
     if (matches === Number(difficulty.value)) {
       clearInterval(timer);
+      GameSound.stopMusic();
+      GameSound.win();
       message.textContent =
         `🎉 You won in ${moves} moves and ${formatTime(seconds)}!`;
+    } else {
+      GameSound.match();
     }
   } else {
     lockBoard = true;
@@ -140,5 +149,22 @@ function resetTurn() {
 
 document.getElementById("restart").addEventListener("click", createGame);
 difficulty.addEventListener("change", createGame);
+
+document.getElementById("exit-game").addEventListener("click", () => {
+  document.body.classList.remove("playing");
+  createGame();
+});
+
+function setupToggle(id, label, toggle) {
+  const button = document.getElementById(id);
+  button.addEventListener("click", () => {
+    const on = toggle();
+    button.textContent = `${label}: ${on ? "On" : "Off"}`;
+    button.setAttribute("aria-pressed", on);
+  });
+}
+
+setupToggle("music-toggle", "🎵 Music", GameSound.toggleMusic);
+setupToggle("effects-toggle", "🔔 Sounds", GameSound.toggleEffects);
 
 createGame();
