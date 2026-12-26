@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Escape Room 13, a free escape room game in an abandoned hospital. Find clues, crack codes, solve puzzles and uncover the story.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Escape Room 13 - Hospital Escape Game | PagePetal Arcade</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <link rel="stylesheet" href="action.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body data-theme="hospital" data-fixed>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🏥 Escape Room 13</h1>
+      <p>The hospital closed forty years ago. Your bed is still warm.</p>
+    </div>
+
+    <section class="game-panel" aria-label="Escape Room 13 game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="play-area">
+        <div class="stage-box">
+          <div id="stage"><canvas id="screen" role="img" aria-label="A room in an abandoned hospital with objects to inspect"></canvas></div>
+          <div class="game-over-panel" id="panel"><p>Loading...</p></div>
+        </div>
+        <div class="pad" id="pad" role="group" aria-label="Game controls"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Escape Room 13</h2>
+      <p>Look at everything. Objects give you clues and items, and items open the way to new rooms. Read the notes, because the story and the codes are linked. All the codes change every time you play.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Mouse or touch:</strong> click or tap things in the room.</li>
+        <li><strong>Keyboard:</strong> left and right choose a thing, Enter uses it, and H gives a hint. You can type codes on the number keys.</li>
+      </ul>
+      <h2>The clock</h2>
+      <ul>
+        <li>You have seven minutes for each of the first three stages.</li>
+        <li>A wrong code or mixture costs 15 seconds, and a hint costs 50 points.</li>
+        <li>The last stage is a chase. Read each sign and choose the right door quickly.</li>
+      </ul>
+      <h2>Scoring</h2>
+      <p>Finding items and solving puzzles earns points, and the seconds you have left are added at the end of a stage.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="action-kit.js"></script>
+  <script src="escape-room-13.js"></script>
+</body>
+</html>

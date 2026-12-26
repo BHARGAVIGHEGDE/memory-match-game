@@ -23,11 +23,17 @@ const GameKit = (() => {
     let audio = null;
     let on = true;
 
-    // Each note is [frequency, delay in seconds, length in seconds].
-    function play(notes, type = "triangle", volume = 0.1) {
-      if (!on || !AudioContextClass) return;
+    // Browsers only allow audio after a click or key press, so this is called when a sound is due.
+    function context() {
+      if (!AudioContextClass) return null;
       if (!audio) audio = new AudioContextClass();
       if (audio.state !== "running") audio.resume().catch(() => {});
+      return audio;
+    }
+
+    // Each note is [frequency, delay in seconds, length in seconds].
+    function play(notes, type = "triangle", volume = 0.1) {
+      if (!on || !context()) return;
       notes.forEach(([frequency, delay, length]) => {
         const start = audio.currentTime + 0.01 + delay;
         const oscillator = audio.createOscillator();
@@ -43,6 +49,8 @@ const GameKit = (() => {
     }
 
     return {
+      context,
+      isOn: () => on,
       tap: () => play([[440, 0, 0.08]], "sine", 0.06),
       good: () => play([[660, 0, 0.14], [880, 0.09, 0.25]]),
       bad: () => play([[220, 0, 0.18], [165, 0.12, 0.3]], "triangle", 0.12),

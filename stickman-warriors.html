@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Stickman Warriors, a free 2D stickman fighting game. Punch, kick, block and use the Dragon Wave to beat four computer opponents.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Stickman Warriors - Free Fighting Game | PagePetal Arcade</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <link rel="stylesheet" href="action.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body data-theme="dojo">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🥋 Stickman Warriors</h1>
+      <p>Four masters. One golden belt.</p>
+    </div>
+
+    <section class="game-panel" aria-label="Stickman Warriors game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="play-area">
+        <div class="stage-box">
+          <div id="stage"><canvas id="screen" role="img" aria-label="Two stickman fighters facing each other in a dojo"></canvas></div>
+          <div class="game-over-panel" id="panel"><p>Loading...</p></div>
+        </div>
+        <div class="pad" id="pad" role="group" aria-label="Game controls"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Stickman Warriors</h2>
+      <p>Win two rounds to beat a master and meet the next one. A round ends with a knockout, or after 60 seconds, when the fighter with more health wins.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Keyboard:</strong> left and right to move, up to jump, J to punch, K to kick, L or down to block, and I for the Dragon Wave.</li>
+        <li><strong>Touch:</strong> use the buttons under the picture.</li>
+      </ul>
+      <h2>Fighting tips</h2>
+      <ul>
+        <li>Punches are quick. Kicks reach further and hurt more, but take longer.</li>
+        <li>Blocking stops most of the damage.</li>
+        <li>Hits fill the orange energy bar. When it flashes, the Dragon Wave is ready.</li>
+        <li>Jump over your opponent's wave.</li>
+      </ul>
+      <h2>Scoring</h2>
+      <p>You earn points for damage, and a round win adds your remaining health and time. Beaten masters and your best score are saved in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="action-kit.js"></script>
+  <script src="stickman-warriors.js"></script>
+</body>
+</html>

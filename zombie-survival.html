@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Zombie Survival, a free 2D zombie shooter with eight waves, supplies, reloading and a final boss, on desktop or mobile.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Zombie Survival - Free Zombie Shooter | PagePetal Arcade</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <link rel="stylesheet" href="action.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body data-theme="zombie">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🧟 Zombie Survival</h1>
+      <p>Eight waves. Twelve bullets at a time.</p>
+    </div>
+
+    <section class="game-panel" aria-label="Zombie Survival game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="play-area">
+        <div class="stage-box">
+          <div id="stage"><canvas id="screen" role="img" aria-label="A town street seen from above with zombies closing in"></canvas></div>
+          <div class="game-over-panel" id="panel"><p>Loading...</p></div>
+        </div>
+        <div class="pad" id="pad" role="group" aria-label="Game controls"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Zombie Survival</h2>
+      <p>Hold out for eight waves. Every wave brings more zombies, and new kinds arrive as you go. The Zombie King comes last.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Keyboard and mouse:</strong> WASD to move, the mouse to aim, click to shoot and R to reload.</li>
+        <li><strong>Keyboard only:</strong> arrow keys to move and Space to shoot at the nearest zombie.</li>
+        <li><strong>Touch:</strong> the arrow buttons and FIRE, which aims for you. You can also touch the picture to aim yourself.</li>
+      </ul>
+      <h2>Supplies</h2>
+      <ul>
+        <li><strong>▮ Ammo:</strong> 36 bullets. A crate always arrives when you're nearly out.</li>
+        <li><strong>✚ Health:</strong> 35 health.</li>
+        <li><strong>⚡ Rapid fire</strong> and <strong>✹ triple shot:</strong> nine seconds each.</li>
+      </ul>
+      <h2>Scoring</h2>
+      <p>Walkers are worth 10 points, runners 20, brutes 60 and the King 500. You also get points for each wave, and for your health and ammo at the end.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="action-kit.js"></script>
+  <script src="zombie-survival.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* Shared layout for the canvas games. Builds on arcade.css and puzzle.css.
+   Each game sets data-theme on the body, which recolours only the game itself. */
+.play-area { position: relative; }
+.play-area .stage-box { background: var(--screen, #15101f); box-shadow: 0 0 0 3px var(--line); }
+#stage { min-height: 0; }
+#screen { display: block; margin: auto; width: min(100%, (100vh - 130px) * var(--ratio)); aspect-ratio: var(--ratio); touch-action: none; outline: none; }
+body { --ratio: 1.7778; }
+body[data-tall] { --ratio: .75; }
+.game-over-panel { padding: 18px 16px; background: var(--veil, #fff0f6f2); }
+.game-over-panel h2 { font-size: 30px; }
+.game-over-panel p { font-size: 16px; line-height: 1.45; }
+
+.how { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 620px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.how li { padding: 4px 11px; border-radius: 10px; background: var(--surface-2); color: var(--text); }
+.how b { color: var(--heading); }
+
+.pad { display: none; justify-content: space-between; gap: 14px; margin-top: 12px; user-select: none; -webkit-user-select: none; }
+.pad.always, .pad.always > div { display: flex; flex-wrap: wrap; justify-content: center; }
+.pad > div { display: flex; gap: 8px; align-items: flex-end; }
+.pad button { min-width: 56px; min-height: 56px; padding: 6px 10px; border: 0; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--line); color: var(--heading); font: inherit; font-size: 15px; font-weight: bold; line-height: 1.1; touch-action: none; cursor: pointer; }
+.pad button:active, .pad button.on { background: var(--button); color: #fff; }
+.pad button.alert { animation: alert .5s 5 alternate; }
+@keyframes alert { to { background: #d6334a; color: #fff; } }
+.pad.always button { min-width: 46px; min-height: 46px; }
+.pad:not(.always) > div:nth-child(2):has(:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
+.cross { display: grid !important; grid-template-columns: repeat(3, 52px); gap: 4px !important; }
+.cross button { min-width: 0; min-height: 50px; }
+.cross button:nth-child(1) { grid-column: 2; }
+.cross button:nth-child(2) { grid-column: 1; }
+@media (pointer: coarse) { .pad { display: flex; } }
+@media (pointer: coarse) and (orientation: portrait) {
+  body:not([data-fixed], [data-tall]) { --ratio: 1; }
+  #screen { width: min(100%, (100vh - 230px) * var(--ratio)); }
+}
+/* Phone on its side: the buttons lie over the bottom corners of the picture */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  #screen { width: min(100%, (100vh - 16px) * var(--ratio)); }
+  .pad:not(.always) { position: absolute; z-index: 4; inset: auto 8px 8px; margin: 0; pointer-events: none; }
+  .pad:not(.always) button { opacity: .72; pointer-events: auto; }
+  body:not(.is-playing) .pad:not(.always) { display: none; }
+}
+
+/* Dark games: the site around the game keeps the normal colours */
+body[data-theme] .game-panel { --surface: #1a1426; --surface-2: #2b2140; --line: #4a3a68; --text: #e9e0f7; --muted: #b7a9cf; --heading: #f0b7d3; --pink: #ff8fbc; --button: #a8437a; --button-hover: #c25794; --veil: #140e1ff0; background: var(--surface); color: var(--text); }
+body[data-theme] .btn-ghost, body[data-theme] .level-grid button { background: var(--surface-2); }
+body[data-theme] .level-grid button.done { background: #1f4a3a; color: #b9f3d6; }
+body[data-theme="haunted"] .game-panel { --surface: #161226; --surface-2: #28204a; --line: #4b3f86; --heading: #c9b8ff; --pink: #a98bff; --button: #6a4bc4; --button-hover: #8263e0; }
+body[data-theme="woods"] .game-panel { --surface: #0f1a1c; --surface-2: #1b2f30; --line: #365654; --heading: #a9e6d2; --pink: #ff6b5e; --button: #b8392f; --button-hover: #d64c40; --veil: #0a1213f0; }
+body[data-theme="watch"] .game-panel { --surface: #0d1712; --surface-2: #17301f; --line: #2f6a42; --text: #d3f5dc; --heading: #7dffa5; --pink: #7dffa5; --button: #1f7a43; --button-hover: #2a9a56; --veil: #08100bf2; }
+body[data-theme="hospital"] .game-panel { --surface: #1c2323; --surface-2: #2d3b3a; --line: #55706c; --heading: #b9e4da; --pink: #e6d39a; --button: #8c3b3b; --button-hover: #a94a4a; --veil: #141a1af2; }
+body[data-theme="zombie"] .game-panel { --surface: #1c2317; --surface-2: #32402a; --line: #5f7a4a; --heading: #cdf08a; --pink: #b8ea5a; --button: #c4572b; --button-hover: #dd6a3a; --veil: #141a10ee; }
+body[data-theme="dojo"] .game-panel { --surface: #fff6e8; --surface-2: #ffe7c4; --line: #f0c287; --text: #4b2a1c; --muted: #80583f; --heading: #b03a1e; --pink: #e0532b; --button: #d2451f; --button-hover: #b03a1e; --veil: #fff3e0f0; }
+body[data-theme="lava"] .game-panel { --surface: #2c1220; --surface-2: #4a1c2b; --line: #94392f; --text: #ffe9d6; --heading: #ffc26b; --pink: #ff8a3d; --button: #dd4a24; --button-hover: #f2602f; --veil: #240d18ee; }
+body[data-theme="ninja"] .game-panel { --surface: #14203a; --surface-2: #22345c; --line: #3f5c96; --text: #e6eeff; --heading: #ffd98a; --pink: #7fb4ff; --button: #35589e; --button-hover: #4670c4; --veil: #0f1930f0; }
+body[data-theme="devil"] .game-panel { --surface: #2b0f1f; --surface-2: #4a1a33; --line: #8f3355; --text: #ffe8dc; --heading: #ffb36b; --pink: #ff7f8a; --button: #c92f48; --button-hover: #e2465e; --veil: #230b19f0; }
+
+.keypad { display: grid; grid-template-columns: repeat(3, 58px); gap: 8px; justify-content: center; }
+.puzzle-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.keypad button, .puzzle-row button { min-width: 54px; min-height: 52px; border: 0; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--line); color: var(--text); font: inherit; font-size: 20px; font-weight: bold; cursor: pointer; }
+.keypad button:hover, .puzzle-row button:hover { background: var(--line); }
+.puzzle-row button.lit { background: #ffd766; color: #3b2a10; }
+.readout { min-height: 34px; font-size: 28px !important; font-weight: bold; letter-spacing: 8px; }
+.film { display: grid; grid-template-columns: repeat(2, 84px); justify-content: center; gap: 2px; }
+.film button { width: 84px; height: 84px; padding: 0; border: 0; background: #0c2233; cursor: pointer; overflow: hidden; }
+.film svg { display: block; width: 84px; height: 84px; transition: transform .2s; }

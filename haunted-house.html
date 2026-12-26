@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play The Haunted House, a free horror exploration game. Search dark rooms, find keys, hide from ghosts and escape before the house takes you.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>The Haunted House - Horror Escape Game | PagePetal Arcade</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <link rel="stylesheet" href="action.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body data-theme="haunted">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🏚️ The Haunted House</h1>
+      <p>The door locked itself. Now find another way out.</p>
+    </div>
+
+    <section class="game-panel" aria-label="The Haunted House game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="play-area">
+        <div class="stage-box">
+          <div id="stage"><canvas id="screen" role="img" aria-label="A dark haunted house seen from above, lit by your torch"></canvas></div>
+          <div class="game-over-panel" id="panel"><p>Loading...</p></div>
+        </div>
+        <div class="pad" id="pad" role="group" aria-label="Game controls"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play The Haunted House</h2>
+      <p>Search the furniture on each floor for keys. Notes tell you the order for the candles. Light them correctly and the exit opens. After three floors, the house falls apart and you have to run.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Keyboard:</strong> arrow keys or WASD to move, Shift to run, E or Space to use things.</li>
+        <li><strong>Touch:</strong> the arrow buttons, Run and Use.</li>
+        <li>Press P or Esc to pause.</li>
+      </ul>
+      <h2>What lives here</h2>
+      <ul>
+        <li><strong>Ghosts</strong> chase you when they see you. Break their line of sight, or hide in a wardrobe.</li>
+        <li><strong>Spiders</strong> are nearly blind, but they hear you run.</li>
+      </ul>
+      <h2>Scoring</h2>
+      <p>Doors, searches and puzzles earn points, and you get a bonus for speed and remaining health. Finished floors and your best score are saved in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="action-kit.js"></script>
+  <script src="haunted-house.js"></script>
+</body>
+</html>

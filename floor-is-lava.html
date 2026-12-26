@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Floor Is Lava, a free arcade platform jumping game. Climb out of a volcano on moving and crumbling ledges before the lava reaches you.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Floor Is Lava - Free Platform Jumping Game | PagePetal Arcade</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <link rel="stylesheet" href="action.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body data-theme="lava" data-tall>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>🌋 Floor Is Lava</h1>
+      <p>Don't stop. Don't look down.</p>
+    </div>
+
+    <section class="game-panel" aria-label="Floor Is Lava game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="play-area">
+        <div class="stage-box">
+          <div id="stage"><canvas id="screen" role="img" aria-label="A small climber jumping between ledges above rising lava"></canvas></div>
+          <div class="game-over-panel" id="panel"><p>Loading...</p></div>
+        </div>
+        <div class="pad" id="pad" role="group" aria-label="Game controls"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Floor Is Lava</h2>
+      <p>Jump from ledge to ledge and climb 400 metres to the crater. The lava never stops, and it rises faster the higher you get. The ledges are new every time.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Keyboard:</strong> left and right to move, up or Space to jump. Hold the button to jump higher.</li>
+        <li><strong>Touch:</strong> use the arrow and Jump buttons.</li>
+      </ul>
+      <h2>The ledges</h2>
+      <ul>
+        <li><strong>Blue</strong> ledges move.</li>
+        <li><strong>Orange</strong> ledges crumble soon after you land.</li>
+        <li><strong>Green</strong> ledges launch you upwards.</li>
+        <li>From 90 metres, burning rocks shoot out of the lava. A flashing ! shows where.</li>
+      </ul>
+      <h2>Scoring</h2>
+      <p>You get a point for every metre and ten for every gem. Reaching the crater adds 200 points and a speed bonus. A line in the volcano marks your best score.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="action-kit.js"></script>
+  <script src="floor-is-lava.js"></script>
+</body>
+</html>

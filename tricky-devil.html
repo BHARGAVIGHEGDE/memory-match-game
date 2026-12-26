@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Tricky Devil, a free trap platform game with 20 levels. Dodge falling floors, sneaky spikes and runaway doors to reach the exit.">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Tricky Devil - Free Trap Platformer | PagePetal Arcade</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <link rel="stylesheet" href="action.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8167549024242238"
+     crossorigin="anonymous"></script>
+</head>
+<body data-theme="devil" data-fixed>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span>PagePetal <span>Arcade</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">All Games</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-title">
+      <h1>😈 Tricky Devil</h1>
+      <p>Just walk to the door. What could go wrong?</p>
+    </div>
+
+    <section class="game-panel" aria-label="Tricky Devil game">
+      <div class="stats" id="stats"></div>
+      <div class="game-tools">
+        <button class="tool" id="pause" type="button">⏸ Pause</button>
+        <button class="tool" id="restart" type="button">↻ Restart</button>
+        <button class="tool" id="sound" type="button" aria-pressed="true">🔔 Sounds: On</button>
+      </div>
+      <div class="play-area">
+        <div class="stage-box">
+          <div id="stage"><canvas id="screen" role="img" aria-label="A small pink hero, a door, and a level full of hidden traps"></canvas></div>
+          <div class="game-over-panel" id="panel"><p>Loading...</p></div>
+        </div>
+        <div class="pad" id="pad" role="group" aria-label="Game controls"></div>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="content">
+      <h2>How to play Tricky Devil</h2>
+      <p>Reach the door in each of the 20 levels. It looks easy, but the devil has hidden a trick in every one: floors drop, spikes pop up, and doors run away. You get another try straight away, as often as you like.</p>
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Keyboard:</strong> left and right arrows or A and D to run. Up, W or Space to jump. Hold the key for a higher jump.</li>
+        <li><strong>Touch:</strong> use the arrow and Jump buttons. Turn your phone sideways for a bigger picture.</li>
+      </ul>
+      <h2>Tips</h2>
+      <ul>
+        <li>The traps are the same every time, so remember what caught you.</li>
+        <li>Take a small step to set off a trap, then wait for it to finish.</li>
+        <li>After four deaths on a level, a hint appears below the game.</li>
+      </ul>
+      <h2>Scoring</h2>
+      <p>A level is worth 100 points if you never die, and 5 fewer for each death, down to 20. Your best score for every level counts towards the total, so you can go back and improve it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 PagePetal Arcade</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="game-kit.js"></script>
+  <script src="action-kit.js"></script>
+  <script src="tricky-devil.js"></script>
+</body>
+</html>
